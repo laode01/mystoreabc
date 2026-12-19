@@ -49,3 +49,56 @@ tests/Feature/
 ├── CartManagementTest.php
 └── ProductsPageTest.php
 ```
+Markdown
+## Instalasi Lokal
+
+1. **Clone repositori**
+
+   ```bash
+   git clone [https://github.com/laode01/mystoreabc.git](https://github.com/laode01/mystoreabc.git)
+   cd mystoreabc
+Install dependensi PHP & Node
+
+Bash
+composer install
+npm ci
+Siapkan environment
+
+Bash
+cp .env.example .env
+php artisan key:generate
+Sesuaikan konfigurasi database (DB_*) dan storage pada berkas .env.
+
+Migrasi & storage link
+
+Bash
+php artisan migrate
+php artisan storage:link
+Build aset frontend & jalankan aplikasi
+
+Bash
+npm run build
+php artisan serve
+Menjalankan Test
+Jalankan seluruh pengujian Pest:
+
+Bash
+php artisan test
+Untuk menjalankan pengujian modul tertentu:
+
+Bash
+php artisan test --filter=Cart
+php artisan test --filter=Products
+Lisensi
+Proyek ini dibuat untuk keperluan portofolio dan pembelajaran. Jika ingin membuka penggunaan ulang secara publik, tambahkan berkas LICENSE berlisensi MIT di root repositori.
+
+
+Klik **Commit changes...** di GitHub.
+
+### Sinkronkan Lokal Agar Tidak Beda Riwayat
+
+Setelah commit langsung di GitHub, tarik perubahannya ke PowerShell lokal:
+
+```powershell
+cd C:\xampp\htdocs\mystoreabc
+git pull --rebase origin main
